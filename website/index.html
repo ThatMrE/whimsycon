@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>WHIMSYCON 2026 — Where the Weird Ones Meet</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+ <style>
+ :root {
+ --purple: #2D1B69;
+ --pink: #FF006E;
+ --yellow: #FFD60A;
+ --teal: #00C4D4;
+ --white: #FFFFFF;
+ --light-purple: #4A2FA3;
+ --dark: #1A0F3D;
+ }
+
+ * {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ }
+
+ html {
+ scroll-behavior: smooth;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: var(--dark);
+ color: var(--white);
+ overflow-x: hidden;
+ }
+
+ h1, h2, h3, .fun-font {
+ font-family: 'Fredoka One', cursive;
+ }
+
+ /* ===== CANVAS BACKGROUND ===== */
+ #particle-canvas {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ z-index: 0;
+ }
+
+ /* ===== HERO ===== */
+ #hero {
+ position: relative;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 2rem;
+ z-index: 1;
+ background: radial-gradient(ellipse at 50% 0%, rgba(45,27,105,0.9) 0%, rgba(26,15,61,0.98) 70%);
+ }
+
+ .hero-floaters {
+ position: absolute;
+ width: 100%;
+ height: 100%;
+ top: 0;
+ left: 0;
+ pointer-events: none;
+ overflow: hidden;
+ }
+
+ .floater {
+ position: absolute;
+ font-size: 2.5rem;
+ animation: floatAround linear infinite;
+ opacity: 0.6;
+ user-select: none;
+ }
+
+ @keyframes floatAround {
+ 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+ 10% { opacity: 0.7; }
+ 90% { opacity: 0.7; }
+ 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+ }
+
+ @keyframes wiggle {
+ 0%, 100% { transform: rotate(-3deg); }
+ 50% { transform: rotate(3deg); }
+ }
+
+ @keyframes pulse-glow {
+ 0%, 100% { text-shadow: 0 0 20px var(--pink), 0 0 40px var(--purple); }
+ 50% { text-shadow: 0 0 40px var(--yellow), 0 0 80px var(--pink); }
+ }
+
+ @keyframes bounce {
+ 0%, 100% { transform: translateY(0); }
+ 50% { transform: translateY(-12px); }
+ }
+
+ .hero-label {
+ font-family: 'Fredoka One', cursive;
+ font-size: 1.1rem;
+ letter-spacing: 0.4em;
+ color: var(--teal);
+ margin-bottom: 1rem;
+ text-transform: uppercase;
+ animation: bounce 2s ease-in-out infinite;
+ }
+
+ .hero-title {
+ font-size: clamp(4rem, 15vw, 11rem);
+ line-height: 0.9;
+ letter-spacing: -0.02em;
+ background: linear-gradient(135deg, var(--yellow) 0%, var(--pink) 40%, var(--teal) 80%);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+ animation: pulse-glow 3s ease-in-out infinite;
+ margin-bottom: 1rem;
+ }
+
+ .hero-tagline {
+ font-family: 'Fredoka One', cursive;
+ font-size: clamp(1.4rem, 4vw, 2.5rem);
+ color: var(--white);
+ margin-bottom: 0.5rem;
+ opacity: 0.9;
+ }
+
+ .hero-date {
+ font-family: 'Fredoka One', cursive;
+ font-size: 1.3rem;
+ color: var(--yellow);
+ margin-bottom: 2.5rem;
+ animation: wiggle 4s ease-in-out infinite;
+ display: inline-block;
+ }
+
+ .cta-btn {
+ display: inline-block;
+ font-family: 'Fredoka One', cursive;
+ font-size: 1.6rem;
+ background: linear-gradient(135deg, var(--pink), var(--yellow));
+ color: var(--dark);
+ padding: 1rem 3rem;
+ border-radius: 50px;
+ text-decoration: none;
+ border: none;
+ cursor: pointer;
+ transition: transform 0.2s, box-shadow 0.2s;
+ box-shadow: 0 6px 30px rgba(255, 0, 110, 0.5);
+ animation: bounce 3s ease-in-out infinite;
+ }
+
+ .cta-btn:hover {
+ transform: scale(1.08) rotate(1deg);
+ box-shadow: 0 10px 50px rgba(255, 0, 110, 0.8);
+ }
+
+ /* ===== SECTION BASE ===== */
+ section {
+ position: relative;
+ z-index: 1;
+ padding: 5rem 2rem;
+ }
+
+ .section-inner {
+ max-width: 900px;
+ margin: 0 auto;
+ }
+
+ .section-title {
+ font-size: clamp(2.5rem, 7vw, 4.5rem);
+ margin-bottom: 2rem;
+ text-align: center;
+ }
+
+ /* ===== WHAT IS THIS ===== */
+ #what {
+ background: linear-gradient(180deg, var(--dark) 0%, var(--purple) 100%);
+ }
+
+ #what .section-title {
+ color: var(--yellow);
+ }
+
+ .what-text {
+ font-size: 1.2rem;
+ line-height: 1.9;
+ color: rgba(255,255,255,0.9);
+ text-align: center;
+ max-width: 750px;
+ margin: 0 auto 2rem;
+ }
+
+ .what-text strong {
+ color: var(--teal);
+ }
+
+ /* ===== WHO'S COMING ===== */
+ #who {
+ background: var(--purple);
+ }
+
+ #who .section-title {
+ color: var(--pink);
+ }
+
+ .rogues-gallery {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+ gap: 1.5rem;
+ margin-top: 2rem;
+ }
+
+ .rogue-card {
+ background: rgba(255,255,255,0.07);
+ border: 1px solid rgba(255,255,255,0.15);
+ border-radius: 20px;
+ padding: 1.8rem 1.2rem;
+ text-align: center;
+ transition: transform 0.3s, background 0.3s;
+ cursor: default;
+ }
+
+ .rogue-card:hover {
+ transform: translateY(-8px) rotate(-1deg);
+ background: rgba(255, 0, 110, 0.15);
+ border-color: var(--pink);
+ }
+
+ .rogue-emoji {
+ font-size: 3rem;
+ display: block;
+ margin-bottom: 0.8rem;
+ animation: wiggle 3s ease-in-out infinite;
+ }
+
+ .rogue-title {
+ font-family: 'Fredoka One', cursive;
+ font-size: 1.2rem;
+ color: var(--yellow);
+ margin-bottom: 0.5rem;
+ }
+
+ .rogue-desc {
+ font-size: 0.9rem;
+ color: rgba(255,255,255,0.7);
+ line-height: 1.5;
+ }
+
+ /* ===== SCHEDULE ===== */
+ #schedule {
+ background: linear-gradient(180deg, var(--purple) 0%, var(--dark) 100%);
+ }
+
+ #schedule .section-title {
+ color: var(--teal);
+ }
+
+ .schedule-day {
+ margin-bottom: 3rem;
+ }
+
+ .schedule-day-title {
+ font-family: 'Fredoka One', cursive;
+ font-size: 2rem;
+ color: var(--yellow);
+ margin-bottom: 1.2rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid rgba(255, 214, 10, 0.3);
+ }
+
+ .schedule-event {
+ display: flex;
+ align-items: flex-start;
+ gap: 1rem;
+ margin-bottom: 1rem;
+ padding: 1rem 1.5rem;
+ background: rgba(255,255,255,0.05);
+ border-radius: 12px;
+ border-left: 4px solid var(--pink);
+ transition: background 0.2s, transform 0.2s;
+ }
+
+ .schedule-event:hover {
+ background: rgba(255, 0, 110, 0.1);
+ transform: translateX(6px);
+ }
+
+ .event-time {
+ font-family: 'Fredoka One', cursive;
+ font-size: 0.9rem;
+ color: var(--teal);
+ min-width: 80px;
+ padding-top: 2px;
+ }
+
+ .event-details h4 {
+ font-family: 'Fredoka One', cursive;
+ font-size: 1.1rem;
+ color: var(--white);
+ margin-bottom: 0.2rem;
+ }
+
+ .event-details p {
+ font-size: 0.88rem;
+ color: rgba(255,255,255,0.65);
+ line-height: 1.5;
+ }
+
+ /* ===== FRONTIER TOWER ===== */
+ #venue {
+ background: var(--dark);
+ }
+
+ #venue .section-title {
+ color: var(--yellow);
+ }
+
+ .venue-box {
+ background: linear-gradient(135deg, rgba(45,27,105,0.8), rgba(0,196,212,0.2));
+ border: 2px solid var(--teal);
+ border-radius: 24px;
+ padding: 3rem;
+ text-align: center;
+ }
+
+ .venue-icon {
+ font-size: 4rem;
+ margin-bottom: 1rem;
+ }
+
+ .venue-name {
+ font-family: 'Fredoka One', cursive;
+ font-size: 2.5rem;
+ color: var(--teal);
+ margin-bottom: 0.5rem;
+ }
+
+ .venue-location {
+ font-size: 1rem;
+ color: var(--yellow);
+ margin-bottom: 1.5rem;
+ letter-spacing: 0.1em;
+ }
+
+ .venue-desc {
+ font-size: 1.1rem;
+ line-height: 1.8;
+ color: rgba(255,255,255,0.85);
+ max-width: 600px;
+ margin: 0 auto;
+ }
+
+ /* ===== FORM ===== */
+ #join {
+ background: linear-gradient(180deg, var(--dark) 0%, var(--purple) 100%);
+ }
+
+ #join .section-title {
+ color: var(--pink);
+ }
+
+ .join-subtitle {
+ text-align: center;
+ font-size: 1.15rem;
+ color: rgba(255,255,255,0.8);
+ margin-bottom: 3rem;
+ line-height: 1.7;
+ }
+
+ .weirdo-form {
+ max-width: 600px;
+ margin: 0 auto;
+ background: rgba(255,255,255,0.06);
+ border: 1px solid rgba(255,255,255,0.15);
+ border-radius: 24px;
+ padding: 2.5rem;
+ }
+
+ .form-group {
+ margin-bottom: 1.5rem;
+ }
+
+ .form-group label {
+ display: block;
+ font-family: 'Fredoka One', cursive;
+ font-size: 1rem;
+ color: var(--yellow);
+ margin-bottom: 0.5rem;
+ }
+
+ .form-group input,
+ .form-group select,
+ .form-group textarea {
+ width: 100%;
+ padding: 0.9rem 1.2rem;
+ background: rgba(255,255,255,0.08);
+ border: 1.5px solid rgba(255,255,255,0.2);
+ border-radius: 12px;
+ color: var(--white);
+ font-size: 1rem;
+ font-family: 'Inter', sans-serif;
+ transition: border-color 0.2s, background 0.2s;
+ appearance: none;
+ }
+
+ .form-group input:focus,
+ .form-group select:focus,
+ .form-group textarea:focus {
+ outline: none;
+ border-color: var(--teal);
+ background: rgba(0,196,212,0.08);
+ }
+
+ .form-group select option {
+ background: var(--purple);
+ color: var(--white);
+ }
+
+ .form-group textarea {
+ height: 120px;
+ resize: vertical;
+ }
+
+ .form-submit {
+ display: block;
+ width: 100%;
+ font-family: 'Fredoka One', cursive;
+ font-size: 1.4rem;
+ background: linear-gradient(135deg, var(--pink), var(--yellow));
+ color: var(--dark);
+ padding: 1rem;
+ border-radius: 12px;
+ border: none;
+ cursor: pointer;
+ transition: transform 0.2s, box-shadow 0.2s;
+ margin-top: 0.5rem;
+ }
+
+ .form-submit:hover {
+ transform: scale(1.03);
+ box-shadow: 0 8px 30px rgba(255, 0, 110, 0.6);
+ }
+
+ /* ===== FOOTER ===== */
+ footer {
+ position: relative;
+ z-index: 1;
+ background: var(--dark);
+ border-top: 1px solid rgba(255,255,255,0.1);
+ padding: 2.5rem;
+ text-align: center;
+ }
+
+ .footer-logo {
+ font-family: 'Fredoka One', cursive;
+ font-size: 2rem;
+ background: linear-gradient(135deg, var(--yellow), var(--pink));
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ background-clip: text;
+ margin-bottom: 0.5rem;
+ }
+
+ .footer-text {
+ font-size: 0.9rem;
+ color: rgba(255,255,255,0.5);
+ }
+
+ /* ===== NAV ===== */
+ nav {
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ z-index: 100;
+ padding: 1rem 2rem;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ background: rgba(26,15,61,0.9);
+ backdrop-filter: blur(12px);
+ border-bottom: 1px solid rgba(255,255,255,0.08);
+ }
+
+ .nav-brand {
+ font-family: 'Fredoka One', cursive;
+ font-size: 1.5rem;
+ color: var(--yellow);
+ text-decoration: none;
+ }
+
+ .nav-links {
+ display: flex;
+ gap: 2rem;
+ list-style: none;
+ }
+
+ .nav-links a {
+ color: rgba(255,255,255,0.7);
+ text-decoration: none;
+ font-size: 0.9rem;
+ transition: color 0.2s;
+ }
+
+ .nav-links a:hover {
+ color: var(--teal);
+ }
+
+ @media (max-width: 600px) {
+ .nav-links { display: none; }
+ .rogues-gallery { grid-template-columns: 1fr 1fr; }
+ .weirdo-form { padding: 1.5rem; }
+ .venue-box { padding: 2rem 1.5rem; }
+ .schedule-event { flex-direction: column; gap: 0.3rem; }
+ }
+ </style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<nav>
+ <a class="nav-brand" href="#hero">WHIMSYCON</a>
+ <ul class="nav-links">
+ <li><a href="#what">What Is This</a></li>
+ <li><a href="#who">Who's Coming</a></li>
+ <li><a href="#schedule">Schedule</a></li>
+ <li><a href="#venue">Venue</a></li>
+ <li><a href="#join">Join Us</a></li>
+ </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+ <div class="hero-floaters" id="floaters-container"></div>
+
+ <p class="hero-label">✦ San Francisco · Coming 2026 ✦</p>
+ <h1 class="hero-title">WHIMSYCON</h1>
+ <p class="hero-tagline">A Festival of Magnificent Weirdness</p>
+ <p class="hero-date">Coming 2026 · Frontier Tower · San Francisco</p>
+ <a class="cta-btn" href="#join">I'm In 🎪</a>
+</section>
+
+<!-- ===== WHAT IS THIS ===== -->
+<section id="what">
+ <div class="section-inner">
+ <h2 class="section-title">What Is This?</h2>
+ <p class="what-text">
+ San Francisco is the city that gave the world <strong>drag nun exorcisms</strong>, <strong>pedal-powered Ferris wheels</strong>, and a man who shows up every day to protest the 12 Galaxies.
+ It is a city where the circus never really left, the beatniks never really went home, and somebody is always burning something beautiful in the desert.
+ </p>
+ <p class="what-text">
+ <strong>Whimsycon</strong> is a weekend gathering at Frontier Tower for the people who make San Francisco strange and magical —
+ the fire sculptors and drag queens, the cacophonists and bicycle anarchists, the pirate supply store operators and guerrilla muralists,
+ the professional clowns and amateur mystics who together constitute the city's weird, beating heart.
+ </p>
+ <p class="what-text">
+ There will be <strong>costume parades</strong> and <strong>clown academies</strong>.
+ There will be <strong>absurdist debates</strong> and <strong>fire art after dark</strong>.
+ There will be <strong>treasure hunts</strong> through the city and <strong>drum circles</strong> that go until nobody has any drumming left.
+ There will be a <strong>Big Wheel Grand Prix</strong>.
+ </p>
+ <p class="what-text">
+ The only dress code is: wear something that makes a stranger smile.
+ </p>
+ </div>
+</section>
+
+<!-- ===== WHO'S COMING ===== -->
+<section id="who">
+ <div class="section-inner">
+ <h2 class="section-title">The Rogues' Gallery</h2>
+ <p style="text-align:center; color: rgba(255,255,255,0.7); margin-bottom: 2rem; font-size: 1rem;">
+ A weekend gathering of SF's most whimsical archetypes
+ </p>
+
+ <div class="rogues-gallery">
+ <div class="rogue-card">
+ <span class="rogue-emoji">🔥</span>
+ <div class="rogue-title">The Fire Artist</div>
+ <div class="rogue-desc">Makes 60-foot sculptures that breathe flame and then gives them to cities as gifts</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">🥺🏳️‍🌈</span>
+ <div class="rogue-title">The Drag Nun</div>
+ <div class="rogue-desc">Blesses everyone in whiteface and habit, raises funds, judges Hunky Jesuses</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">💥</span>
+ <div class="rogue-title">The Cacophonist</div>
+ <div class="rogue-desc">Organizes events in public spaces for no reason except that it would be funny</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">🚲</span>
+ <div class="rogue-title">The Bicycle Anarchist</div>
+ <div class="rogue-desc">Shows up monthly, takes the streets, needs no permit, asks no permission</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">🎨</span>
+ <div class="rogue-title">The Guerrilla Muralist</div>
+ <div class="rogue-desc">Turns blank walls into political statements and alleyways into galleries</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">✊</span>
+ <div class="rogue-title">The Naked Protestor</div>
+ <div class="rogue-desc">Has opinions and very little to hide. Extremely committed to the bit</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">🎭</span>
+ <div class="rogue-title">The Professional Weirdo</div>
+ <div class="rogue-desc">Has found a way to make weirdness a career and is willing to explain how</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">🎪</span>
+ <div class="rogue-title">The Circus Person</div>
+ <div class="rogue-desc">Dangles from things, sometimes on fire, in elaborate costumes, beautifully</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">📜</span>
+ <div class="rogue-title">The Guerrilla Poet</div>
+ <div class="rogue-desc">Appears where least expected, says what needs to be said, disappears</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">🔭</span>
+ <div class="rogue-title">The Mad Tinkerer</div>
+ <div class="rogue-desc">Builds robots, bicycles that barely qualify, and things that exist in no category</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">🥁</span>
+ <div class="rogue-title">The Drum Circle Keeper</div>
+ <div class="rogue-desc">Has been drumming on Hippie Hill every Sunday for decades. Will outlast us all</div>
+ </div>
+ <div class="rogue-card">
+ <span class="rogue-emoji">⏳</span>
+ <div class="rogue-title">The Time Traveler</div>
+ <div class="rogue-desc">Unclear where they're from but their presence is always perfectly timed</div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section id="schedule">
+ <div class="section-inner">
+ <h2 class="section-title">The Imagined Schedule</h2>
+ <p style="text-align:center; color: rgba(255,255,255,0.6); margin-bottom: 3rem; font-style:italic;">
+ (Subject to chaos. Chaos is the point.)
+ </p>
+
+ <div class="schedule-day">
+ <h3 class="schedule-day-title">🌙 Friday — Arrival</h3>
+
+ <div class="schedule-event">
+ <span class="event-time">All Day</span>
+ <div class="event-details">
+ <h4>Arrive in Costume (Obviously)</h4>
+ <p>There is no other dress code. Suggestions: your alter ego, your true self, or someone you'd like to be for 72 hours.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">7:00 PM</span>
+ <div class="event-details">
+ <h4>Opening Ceremony: The Grand Howl at the Moon</h4>
+ <p>We gather, we introduce ourselves, and then we howl. All participants howl. The neighbors have been warned.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">9:00 PM</span>
+ <div class="event-details">
+ <h4>The Welcome Parade (Through the Lobby)</h4>
+ <p>A 40-foot parade through a building lobby. Yes it counts. The Cyclecide mutant bikes will lead.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">Midnight</span>
+ <div class="event-details">
+ <h4>Mystery Location Unlocked by Riddle</h4>
+ <p>At midnight, one clue is distributed. Solve it and you'll find the after-party. Refuse to solve it and you'll also find the after-party. The riddle is actually easy; the point is the hunt.</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="schedule-day">
+ <h3 class="schedule-day-title">🌞 Saturday — The Main Event</h3>
+
+ <div class="schedule-event">
+ <span class="event-time">9:00 AM</span>
+ <div class="event-details">
+ <h4>Big Wheel Grand Prix</h4>
+ <p>Competitors: bring a big wheel. Or build one. Or improvise one from materials found at the venue. The only requirement is that you ride it down something at speed.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">11:00 AM</span>
+ <div class="event-details">
+ <h4>Clown Academy 101</h4>
+ <p>Jeff Raz teaches the basics: physical comedy, the red nose as philosophical stance, why clown is a way of being in the world. No water-squirting flowers unless you brought your own.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">1:00 PM</span>
+ <div class="event-details">
+ <h4>Hunky/Hunky-Adjacent Contest</h4>
+ <p>The Sisters preside. The criteria are mysterious. The winner receives a blessing. Everyone who enters is already blessed.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">3:00 PM</span>
+ <div class="event-details">
+ <h4>Guerrilla Mural Sprint</h4>
+ <p>One hour. One blank wall. All participants. The Precita Eyes Muralists consult. The result is immediately declared a landmark.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">5:00 PM</span>
+ <div class="event-details">
+ <h4>Odd Salon: Whimsycon Edition</h4>
+ <p>Six speakers. Ten minutes each. Topics: a poisoning, a heist, a lost invention, a misidentified animal, a forgotten San Francisco street, and something involving a ghost ship. Guaranteed.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">9:00 PM</span>
+ <div class="event-details">
+ <h4>Fire Art After Dark</h4>
+ <p>The Flaming Lotus Girls and Flux Foundation open the night. The sky turns orange. The neighbors have also been warned about this one.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">Midnight+</span>
+ <div class="event-details">
+ <h4>Robot Hearts Sunrise Set (Preview Edition)</h4>
+ <p>Deep house, desert vibes, a bass line you'll feel in your bones. Until dawn or until noise ordinances prevail, whichever comes second.</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="schedule-day">
+ <h3 class="schedule-day-title">🌈 Sunday — Decompression</h3>
+
+ <div class="schedule-event">
+ <span class="event-time">10:00 AM</span>
+ <div class="event-details">
+ <h4>City Treasure Hunt</h4>
+ <p>Teams of 4 navigate San Francisco via clue, myth, and occasional mime. Frank Chu is a landmark. So is the Musée Mécanique. The City Lights basement counts as two points.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">1:00 PM</span>
+ <div class="event-details">
+ <h4>The Great Absurdist Debate: <em>Resolved — Pigeons Are Government Drones</em></h4>
+ <p>Four speakers. Two positions. Ten minutes each. Frank Chu moderates. No experience necessary. Conviction mandatory.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">3:00 PM</span>
+ <div class="event-details">
+ <h4>Decompression Parade</h4>
+ <p>We walk through the neighborhood. In costume. With drums. Slowly. There is no destination. The walk is the destination.</p>
+ </div>
+ </div>
+
+ <div class="schedule-event">
+ <span class="event-time">5:00 PM</span>
+ <div class="event-details">
+ <h4>Closing Ceremony: Group Hug Optional, Confetti Mandatory</h4>
+ <p>We speak. We share. The confetti cannons fire. The drum circle begins. It does not stop for a very long time.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- ===== VENUE ===== -->
+<section id="venue">
+ <div class="section-inner">
+ <h2 class="section-title">The Venue</h2>
+ <div class="venue-box">
+ <div class="venue-icon">🏙️</div>
+ <div class="venue-name">Frontier Tower</div>
+ <div class="venue-location">✦ San Francisco, California ✦</div>
+ <p class="venue-desc">
+ Frontier Tower sits at the edge of the possible — a gathering point for the city's most inventive, irrepressible, and improbable minds.
+ Its halls have echoed with stranger conversations than you can imagine. Its walls have seen weirder things than you'll ever know.
+ For one weekend in 2026, it becomes the temporary capital of San Francisco's permanent strangeness.
+ All are welcome. Especially those in costume.
+ </p>
+ </div>
+ </div>
+</section>
+
+<!-- ===== JOIN ===== -->
+<section id="join">
+ <div class="section-inner">
+ <h2 class="section-title">Join the Weirdos</h2>
+ <p class="join-subtitle">
+ Are you one of us? You probably already know. Sign up and we'll find you when the time comes.
+ </p>
+
+ <form class="weirdo-form" name="whimsycon-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+ <input type="hidden" name="form-name" value="whimsycon-signup" />
+ <p style="display:none;">
+ <label>Don't fill this out: <input name="bot-field" /></label>
+ </p>
+
+ <div class="form-group">
+ <label for="name">Your Name (or alter ego) *</label>
+ <input type="text" id="name" name="name" placeholder="Sister Roma / Chicken John / Frank Chu..." required />
+ </div>
+
+ <div class="form-group">
+ <label for="email">Email Address *</label>
+ <input type="email" id="email" name="email" placeholder="you@somewhere.weird" required />
+ </div>
+
+ <div class="form-group">
+ <label for="superpower">What's your superpower?</label>
+ <select id="superpower" name="superpower">
+ <option value="">Select your archetype...</option>
+ <option value="Fire Artist">🔥 Fire Artist</option>
+ <option value="Drag Nun">🥺 Drag Nun</option>
+ <option value="Bicycle Anarchist">🚲 Bicycle Anarchist</option>
+ <option value="Guerrilla Muralist">🎨 Guerrilla Muralist</option>
+ <option value="Professional Clown">🎭 Professional Clown</option>
+ <option value="Time Traveler">⏳ Time Traveler</option>
+ <option value="Cacophonist">💥 Cacophonist</option>
+ <option value="Mad Tinkerer">🔭 Mad Tinkerer</option>
+ <option value="Drum Circle Keeper">🥁 Drum Circle Keeper</option>
+ <option value="Other">🌀 Other (explain below)</option>
+ </select>
+ </div>
+
+ <div class="form-group">
+ <label for="weird-moment">Tell us your weirdest San Francisco moment</label>
+ <textarea id="weird-moment" name="weird-moment" placeholder="The time I accidentally joined a parade of Santas... the moment a drag nun blessed my car... the Big Wheel race I won in 2019..."></textarea>
+ </div>
+
+ <button type="submit" class="form-submit">Count Me In! 🎊</button>
+ </form>
+ </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+ <div class="footer-logo">WHIMSYCON</div>
+ <p class="footer-text">
+ Whimsycon 2026 · San Francisco · Frontier Tower<br />
+ <em>Where the weird ones meet</em>
+ </p>
+</footer>
+
+<script>
+ // ===== PARTICLE CANVAS =====
+ const canvas = document.getElementById('particle-canvas');
+ const ctx = canvas.getContext('2d');
+ let particles = [];
+
+ function resize() {
+ canvas.width = window.innerWidth;
+ canvas.height = window.innerHeight;
+ }
+ window.addEventListener('resize', resize);
+ resize();
+
+ const EMOJIS = ['✨', '⭐', '🌟', '💫', '❓', '🌀', '🎪', '🌈', '💥', '🎭', '🔥', '🎨'];
+ const COLORS = ['#FF006E', '#FFD60A', '#00C4D4', '#FF6B6B', '#A855F7', '#22D3EE'];
+
+ class Particle {
+ constructor() {
+ this.reset();
+ }
+ reset() {
+ this.x = Math.random() * canvas.width;
+ this.y = Math.random() * canvas.height;
+ this.size = Math.random() * 4 + 1;
+ this.speedX = (Math.random() - 0.5) * 0.5;
+ this.speedY = (Math.random() - 0.5) * 0.5;
+ this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+ this.alpha = Math.random() * 0.5 + 0.1;
+ this.life = 0;
+ this.maxLife = Math.random() * 300 + 100;
+ }
+ update() {
+ this.x += this.speedX;
+ this.y += this.speedY;
+ this.life++;
+ if (this.life > this.maxLife) this.reset();
+ }
+ draw() {
+ ctx.save();
+ ctx.globalAlpha = this.alpha * (1 - this.life / this.maxLife);
+ ctx.fillStyle = this.color;
+ ctx.beginPath();
+ ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+ ctx.fill();
+ ctx.restore();
+ }
+ }
+
+ for (let i = 0; i < 120; i++) {
+ particles.push(new Particle());
+ }
+
+ function animateParticles() {
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+ particles.forEach(p => { p.update(); p.draw(); });
+ requestAnimationFrame(animateParticles);
+ }
+ animateParticles();
+
+ // ===== FLOATERS =====
+ const floaterContainer = document.getElementById('floaters-container');
+ const floaterEmojis = ['✨', '⭐', '🌟', '💫', '❓', '🌀', '🎪', '🔥', '🎭', '💥', '🎨', '🥁', '🚲', '🌈'];
+
+ function createFloater() {
+ const el = document.createElement('span');
+ el.className = 'floater';
+ el.textContent = floaterEmojis[Math.floor(Math.random() * floaterEmojis.length)];
+ el.style.left = Math.random() * 100 + '%';
+ el.style.animationDuration = (Math.random() * 8 + 6) + 's';
+ el.style.animationDelay = (Math.random() * 5) + 's';
+ el.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+ floaterContainer.appendChild(el);
+ setTimeout(() => el.remove(), 15000);
+ }
+
+ setInterval(createFloater, 400);
+ for (let i = 0; i < 10; i++) createFloater();
+</script>
+
+</body>
+</html>

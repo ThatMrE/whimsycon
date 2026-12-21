@@ -5,7 +5,7 @@ import os
 import json
 
 NETLIFY_TOKEN = "nfp_iQjZqHfC1vNYjoYzU1zn2RphKHHnAWGA7e1f"
-SITE_NAME = "whimsycon-sf"
+SITE_NAME = "whimsyconsf"
 WEBSITE_DIR = r"C:\Users\ercre\.openclaw\workspace\whimsycon\website"
 
 headers = {
@@ -90,6 +90,8 @@ if deploy_resp.status_code in (200, 201):
     deploy_data = deploy_resp.json()
     deploy_url = deploy_data.get('deploy_ssl_url') or deploy_data.get('deploy_url') or deploy_data.get('url')
     site_url = deploy_data.get('ssl_url') or f"https://{SITE_NAME}.netlify.app"
+    if not site_url.endswith("/"):
+        site_url += "/"
     print(f"Deploy URL: {deploy_url}")
     print(f"Site URL: {site_url}")
     
@@ -100,7 +102,7 @@ if deploy_resp.status_code in (200, 201):
 else:
     print(f"Deploy error: {deploy_resp.text[:1000]}")
     # Still save expected URL
-    expected_url = f"https://{SITE_NAME}.netlify.app"
+    expected_url = f"https://{SITE_NAME}.netlify.app/"
     with open(r"C:\Users\ercre\.openclaw\workspace\whimsycon\netlify_url.txt", 'w') as f:
         f.write(expected_url)
 

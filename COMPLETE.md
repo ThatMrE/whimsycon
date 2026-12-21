@@ -111,9 +111,7 @@ The full list is saved to: `whimsycon/people_research.json`
 
 ## Phase 3 — Whimsycon Website
 
-**Netlify URL:** https://whimsycon-sf.netlify.app
-
-**Deploy URL:** https://69b288fb883ee29e1a02d45a--whimsycon-sf.netlify.app
+**Netlify URL:** https://whimsyconsf.netlify.app/
 
 ### Website Features:
 - ✅ Animated hero section with floating emoji and gradient title
@@ -143,10 +141,18 @@ whimsycon/
 ├── people_research.json (100 people)
 ├── sheet_url.txt
 ├── netlify_url.txt
+├── README.md
+├── LICENSE
+├── netlify.toml
 ├── build_people.py
 ├── create_sheet.py
 ├── format_sheet.py
 ├── deploy_netlify.py
 └── website/
-    └── index.html
+    ├── index.html
+    ├── netlify.toml
+    ├── favicon.svg
+    ├── favicon.png
+    ├── apple-touch-icon.png
+    └── og-image.png
 ```

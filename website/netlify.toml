@@ -1,3 +1,15 @@
+# Headers for deploys whose publish root is this folder
+# (the zip upload in deploy_netlify.py). A Git-connected
+# deploy of the repo uses the netlify.toml at the repository root.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
 [[headers]]
   for = "/*.html"
   [headers.values]
